@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "banks": [
+    {
+      "id": "hdfc",
+      "name": "HDFC Bank",
+      "detect": ["hdfc bank", "hdfc"],
+      "forceDebit": ["sent rs", "spent rs", "debited"],
+      "forceCredit": ["credited", "received"],
+      "amountPatterns": [
+        "(?:rs\\.?|inr|₹)\\s*([0-9,]+(?:\\.[0-9]+)?)",
+        "debited by\\s*([0-9,]+(?:\\.[0-9]+)?)"
+      ],
+      "merchantPatterns": [
+        "to\\s+([A-Za-z0-9 .@_-]+?)(?:\\s+on|\\s+ref|$)",
+        "at\\s+([A-Za-z0-9 .&'-]+?)(?:\\s+on|$)",
+        "vpa\\s+([A-Za-z0-9._-]+@[A-Za-z0-9]+)"
+      ],
+      "datePatterns": [
+        "(\\d{2}[/-]\\d{2}[/-]\\d{2,4})",
+        "(\\d{4}-\\d{2}-\\d{2})"
+      ]
+    },
+    {
+      "id": "sbi",
+      "name": "SBI",
+      "detect": ["sbi", "state bank"],
+      "forceDebit": ["debited by", "debited"],
+      "forceCredit": ["credited"],
+      "amountPatterns": [
+        "debited by\\s*([0-9,]+(?:\\.[0-9]+)?)",
+        "(?:rs\\.?|inr|₹)\\s*([0-9,]+(?:\\.[0-9]+)?)"
+      ],
+      "merchantPatterns": [
+        "trf to\\s+([A-Za-z0-9 .@_-]+?)(?:\\s+ref|$)",
+        "to\\s+([A-Za-z0-9 .@_-]+?)(?:\\s+ref|$)"
+      ],
+      "datePatterns": [
+        "(\\d{2}[A-Za-z]{3}\\d{2})",
+        "(\\d{2}[/-]\\d{2}[/-]\\d{2,4})"
+      ]
+    },
+    {
+      "id": "icici",
+      "name": "ICICI Bank",
+      "detect": ["icici"],
+      "forceDebit": ["debited for", "debited"],
+      "forceCredit": ["credited to your", "credited with"],
+      "amountPatterns": [
+        "(?:rs\\.?|inr|₹)\\s*([0-9,]+(?:\\.[0-9]+)?)"
+      ],
+      "merchantPatterns": [
+        ";\\s*([A-Za-z0-9 .@_-]+?)\\s+credited",
+        "vpa\\s+([A-Za-z0-9._-]+@[A-Za-z0-9]+)"
+      ],
+      "datePatterns": [
+        "(\\d{2}-[A-Za-z]{3}-\\d{2,4})",
+        "(\\d{2}[/-]\\d{2}[/-]\\d{2,4})"
+      ]
+    },
+    {
+      "id": "axis",
+      "name": "Axis Bank",
+      "detect": ["axis"],
+      "forceDebit": ["debited"],
+      "forceCredit": ["credited"],
+      "amountPatterns": [
+        "(?:rs\\.?|inr|₹)\\s*([0-9,]+(?:\\.[0-9]+)?)",
+        "debited by\\s*(?:rs\\.?|inr|₹)?\\s*([0-9,]+(?:\\.[0-9]+)?)"
+      ],
+      "merchantPatterns": [
+        "upi/p2m/[0-9]+/([A-Za-z0-9.&'-]+(?:\\s+[A-Za-z0-9.&'-]+)*)",
+        "upi to\\s+([A-Za-z0-9 .@_-]+)",
+        "vpa\\s+([A-Za-z0-9._-]+@[A-Za-z0-9]+)",
+        "to\\s+vpa\\s+([A-Za-z0-9._-]+@[A-Za-z0-9]+)"
+      ],
+      "datePatterns": [
+        "(\\d{2}[/-]\\d{2}[/-]\\d{2,4})"
+      ]
+    },
+    {
+      "id": "kotak",
+      "name": "Kotak",
+      "detect": ["kotak"],
+      "forceDebit": ["sent rs", "debited"],
+      "forceCredit": ["received rs", "credited", "sent to your"],
+      "amountPatterns": [
+        "(?:rs\\.?|inr|₹)\\s*([0-9,]+(?:\\.[0-9]+)?)"
+      ],
+      "merchantPatterns": [
+        "to\\s+([A-Za-z0-9 .@_-]+?)(?:\\s+on|\\.|$)",
+        "from\\s+([A-Za-z0-9 .@_-]+?)(?:\\s+on|\\.|$)"
+      ],
+      "datePatterns": [
+        "(\\d{2}[/-]\\d{2}[/-]\\d{2,4})"
+      ]
+    }
+  ],
+  "shared": {
+    "debitWords": ["debited", "spent", "sent", "withdrawn", "paid"],
+    "creditWords": ["credited", "received", "deposited"],
+    "ignoreWords": ["otp", "one time password", "verification code"]
+  }
+}
