@@ -62,7 +62,7 @@ struct StatementImportView: View {
 
             if let parseResult {
                 Section("Balance check") {
-                    Text(parseResult.balancePassed ? "Pass" : "Flagged gap \(parseResult.gapAmount)")
+                    Text(parseResult.balancePassed ? "Pass" : "Flagged gap \(parseResult.gapAmount.description)")
                     Text("\(parseResult.rows.count) rows · \(parseResult.bank.displayName)")
                     Toggle("Keep original file in iCloud", isOn: $keepOriginal)
                     Button("Import rows") { commit(parseResult) }

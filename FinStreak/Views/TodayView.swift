@@ -143,7 +143,7 @@ struct GoalRing: View {
             ZStack {
                 Circle().stroke(.quaternary, lineWidth: 8)
                 Circle()
-                    .trim(from: 0, end: progress)
+                    .trim(from: 0, to: progress)
                     .stroke(.tint, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                 Text("\(Int(progress * 100))%")

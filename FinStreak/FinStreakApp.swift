@@ -52,6 +52,7 @@ final class AppSession: ObservableObject {
     }
 }
 
+@MainActor
 func importSharedInbox(context: ModelContext, session: AppSession) {
     guard let inbox = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: AppConstants.appGroup)?
         .appendingPathComponent("Inbox", isDirectory: true) else { return }
@@ -67,6 +68,7 @@ func importSharedInbox(context: ModelContext, session: AppSession) {
     _ = context
 }
 
+@MainActor
 func refreshWidgetSnapshot(context: ModelContext) {
     let settings = Persistence.settings(in: context)
     let calendar = Calendar.current

@@ -120,7 +120,7 @@ struct OnboardingView: View {
                 }
             } else {
                 ForEach(importedSuggestions, id: \.template) { suggestion in
-                    Button("\(suggestion.template.title) · about \(suggestion.estimatedMonthlyDividend) / month") {
+                    Button("\(suggestion.template.title) · about \(suggestion.estimatedMonthlyDividend.description) / month") {
                         HabitEngine.create(template: suggestion.template, boundCategoryName: suggestion.categoryName, context: context)
                         Analytics.shared.track(.suggestedHabitStarted, properties: ["template": suggestion.template.rawValue])
                         step += 1
