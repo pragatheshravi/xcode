@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>app.finstreak.ios</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>finstreak</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Fin Streak uses the camera to scan bills and paper statements so they can be saved as expenses on this iPhone.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Fin Streak reads a bill photo you choose so it can extract the merchant, date, and total on this iPhone.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Fin Streak uses Face ID to lock the app and to confirm CSV export and statement import.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>
