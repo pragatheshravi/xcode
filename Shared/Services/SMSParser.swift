@@ -177,9 +177,14 @@ enum SMSParser {
     }
 
     private static func cleanMerchant(_ value: String) -> String {
-        value
-            .replacingOccurrences(of: "Not You?", with: "", options: .caseInsensitive)
-            .trimmingCharacters(in: CharacterSet(charactersIn: " .;,-"))
+        var cleaned = value.replacingOccurrences(of: "Not You?", with: "", options: .caseInsensitive)
+        let suffixes = ["axis bank", "hdfc bank", "icici bank", "kotak bank", "kotak", "sbi"]
+        let lowered = cleaned.lowercased()
+        for suffix in suffixes where lowered.hasSuffix(suffix) {
+            cleaned = String(cleaned.dropLast(suffix.count))
+            break
+        }
+        return cleaned.trimmingCharacters(in: CharacterSet(charactersIn: " .;,-"))
     }
 
     private static func loadRules() -> SMSParserRules {
