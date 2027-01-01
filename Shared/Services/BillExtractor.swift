@@ -25,7 +25,7 @@ enum BillExtractor {
             var textRequest = RecognizeTextRequest()
             textRequest.recognitionLevel = .accurate
             let textObservations = try await textRequest.perform(on: imageData)
-            transcript = textObservations.compactMap(\.topCandidates(1).first?.string).joined(separator: "\n")
+            transcript = textObservations.compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
         }
         let lines = transcript
             .components(separatedBy: .newlines)
