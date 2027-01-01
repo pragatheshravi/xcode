@@ -24,7 +24,7 @@ enum Persistence {
         }
 
         if let container = try? ModelContainer(for: schema, configurations: [configuration]) {
-            seedIfNeeded(container.mainContext)
+            seed(container)
             return container
         }
 
@@ -36,15 +36,19 @@ enum Persistence {
                 cloudKitDatabase: .none
             )
             if let container = try? ModelContainer(for: schema, configurations: [local]) {
-                seedIfNeeded(container.mainContext)
+                seed(container)
                 return container
             }
         }
 
         let fallback = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
         let container = try! ModelContainer(for: schema, configurations: [fallback])
-        seedIfNeeded(container.mainContext)
+        seed(container)
         return container
+    }
+
+    private static func seed(_ container: ModelContainer) {
+        seedIfNeeded(ModelContext(container))
     }
 
     static func seedIfNeeded(_ context: ModelContext) {
